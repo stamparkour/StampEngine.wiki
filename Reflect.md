@@ -1,15 +1,16 @@
-The reflect library is a header-only library that provides noninvasive compile-time reflections.
+The reflect library is a header-only library that provides noninvasive compile-time reflections. These reflection can be accessed through several non-throwing compile time accessor fields.
 
 # Index
 - [CMake](#cmake)
 - [Usage Guide](#usage-guide)
 	- [Creating Reflections](#creating-reflections)
 	- [Using Reflections](#using-reflections)
-    - [Trait Accessors](#trait-accessors)
-- [Helper Functions and Types](#helper-functions-and-types)
-	- [string_literal](#string_literal)
+	- [Trait Accessors](#trait-accessors)
+- [string_literal](#string_literal)
 	- [Concatenate string_literal](#concatenate-string_literal)
 	- [Comma Separated Concatenate string_literal](#comma-separated-concatenate-string_literal)
+- [Meta Tuple](#meta-tuple)
+	- [for_each](#for_each)
 
 # CMake
 
@@ -25,7 +26,7 @@ target_link_libraries(your_target PRIVATE stamp::reflect)
 
 # Usage Guide
 
-include  `stamp/reflect/reflect.h` header file in your code to access reflections.
+include  `stamp/reflect/reflect.h` header file in your code to use reflections.
 
 ## Creating Reflections
 
@@ -63,7 +64,7 @@ struct reflect_traits<my_class> {
 ```
 Once your done, you can use any of the `stamp::reflect::traits` accessors on the new type.
 
-The full declaration of a reflection is:
+The full definition of a `reflect_trait` is:
 
 ```cpp
 template<typename T>
@@ -142,9 +143,7 @@ Complete list of all `stamp::reflect::traits`:
 - `static_properties_v<T>` - Unimplemented
 - `static_functions_v<T>` - Unimplemented
 
-# Helper Functions and Types
-
-## string_literal
+# string_literal
 
 the `string_literal` type represents a compile-time string. 
 It is used to store the name of the reflected type and properties.
@@ -175,4 +174,22 @@ The helper value `comma_list_string_literals_v<str...>` concatinates all strings
 
 ```cpp
 static_assert(concat_cstring_v<"A", "B", "C"> == "A,B,C");
+```
+
+# Meta Tuple
+
+the `stamp\reflect\meta_tuple.h` header contains server helper functions to iterate over and access members of tuples.
+
+## for_each
+
+`stamp::reflect::for_each` function runs a [function object](https://en.cppreference.com/w/cpp/named_req/FunctionObject.html) on each element of a tuple.
+
+```cpp
+std::tuple<char,float> my_tuple = {'a',12.92};
+stamp::reflect::for_each(my_tuple,[](auto v) {
+	std::cout << v << std::endl;
+}); 
+// stdout:
+// a
+// 12.92
 ```

@@ -1,8 +1,6 @@
-# Reflect Library
-
 The reflect library is a header-only library that provides noninvasive compile-time reflections.
 
-## Index
+# Index
 - [CMake](#cmake)
 - [Usage Guide](#usage-guide)
 	- [Creating Reflections](#creating-reflections)
@@ -12,12 +10,8 @@ The reflect library is a header-only library that provides noninvasive compile-t
 	- [string_literal](#string_literal)
 	- [Concatenate string_literal](#concatenate-string_literal)
 	- [Comma Separated Concatenate string_literal](#comma-separated-concatenate-string_literal)
-## Todo
 
-- Implement reflections for static members
-- Implement views for methods
-
-## CMake
+# CMake
 
 To use the reflect library, add the following to your `CMakeLists.txt`:
 ```cmake
@@ -29,11 +23,11 @@ target_link_libraries(your_target PRIVATE stamp::reflect)
 ```
 
 
-## Usage Guide
+# Usage Guide
 
 include  `stamp/reflect/reflect.h` header file in your code to access reflections.
 
-### Creating Reflections
+## Creating Reflections
 
 To implement reflections for any class, create a template specialization of the `reflect_traits` struct.
 Make sure you are in the `stamp::reflect` namespace when creating the specialization.
@@ -93,7 +87,7 @@ When using trait accessors, these are defaulted to:
  - `full_name` = `space` + `"::"` + `name`.
  - `basic_name` = `name`
 
-### Using Reflections
+## Using Reflections
 
 To use your reflections, use `stamp::reflect::traits::properties_v<T>`.
 This accessor will return a constexpr tuple of the reflected properties.
@@ -131,7 +125,7 @@ stamp::reflect::for_each_reflect_member_properties<my_type>([&]<typename T>(cons
 });
 ```
 
-### Traits Accessors
+## Traits Accessors
 
 The `stamp::reflect::traits` namespace contains a set of static helper variables.
 The accessors compile when no reflection are provided and are defaulted to empty strings for `string_literal` members, and empty `std::tuple` for member values.
@@ -148,9 +142,9 @@ Complete list of all `stamp::reflect::traits`:
 - `static_properties_v<T>` - Unimplemented
 - `static_functions_v<T>` - Unimplemented
 
-## Helper Functions and Types
+# Helper Functions and Types
 
-### string_literal
+## string_literal
 
 the `string_literal` type represents a compile-time string. 
 It is used to store the name of the reflected type and properties.
@@ -167,7 +161,7 @@ static_assert(my_struct<"hello world!">.name == "hello world!");
 ```
 
 
-### Concatenate string_literal
+## Concatenate string_literal
 
 The helper function `concat_cstring_v<str...>` can be used to concatenate any number of literals or `string_literal`  types at compile time.
 
@@ -175,7 +169,7 @@ The helper function `concat_cstring_v<str...>` can be used to concatenate any nu
 static_assert(concat_cstring_v<"Hello", " ", "World!"> == "Hello World!");
 ```
 
-### Comma Separated Concatenate string_literal
+## Comma Separated Concatenate string_literal
 
 The helper value `comma_list_string_literals_v<str...>` concatinates all strings with commas between each string.
 

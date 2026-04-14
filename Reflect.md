@@ -1,4 +1,4 @@
-The reflect library is a header-only library that provides noninvasive compile-time reflections. These reflection can be accessed through several non-throwing compile time accessor fields.
+The header-only `stamp::reflect` library provides noninvasive compile-time reflections. These reflection can be accessed through several non-throwing compile time accessors.
 
 # Index
 - [CMake](#cmake)

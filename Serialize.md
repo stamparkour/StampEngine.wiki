@@ -2,6 +2,8 @@ The Serialize library provides functions for serializing and deserializing data 
 
 This library requires `stamp::reflect` (see [[Reflect]]).
 
+**Note** this page is still being updated as the project evolves. Not everything is implemented, nor is everything documented.
+
 # CMake
 
 To use the serialize library, add the following to your `CMakeLists.txt`:

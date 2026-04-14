@@ -185,7 +185,7 @@ the `stamp\reflect\meta_tuple.h` header contains server helper functions to iter
 
 ## for_each
 
-`stamp::reflect::for_each` function runs a [function object](https://en.cppreference.com/w/cpp/named_req/FunctionObject.html) on each element of a tuple.
+`stamp::reflect::for_each` function runs a _[function object](https://en.cppreference.com/w/cpp/named_req/FunctionObject.html)_ on each element of a tuple.
 
 ```cpp
 std::tuple<char,float> my_tuple = {'a',12.92};

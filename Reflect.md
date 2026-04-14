@@ -12,6 +12,7 @@ The header-only `stamp::reflect` library provides noninvasive compile-time refle
 	- [Comma Separated Concatenate string_literal](#comma-separated-concatenate-string_literal)
 - [Meta Tuple](#meta-tuple)
 	- [for_each](#for_each)
+	- [for_each_construct](#for_each_construct)
 
 # CMake
 
@@ -189,10 +190,38 @@ the `stamp\reflect\meta_tuple.h` header contains server helper functions to iter
 
 ```cpp
 std::tuple<char,float> my_tuple = {'a',12.92};
-stamp::reflect::for_each(my_tuple,[](auto v) {
+stamp::reflect::for_each(my_tuple,[](auto& v) {
 	std::cout << v << std::endl;
 }); 
-// stdout:
+// example stdout:
 // a
 // 12.92
+
+// function is called with parameter type: std::tuple_element
+stamp::reflect::for_each<std::tuple<int, float>>(my_tuple,[]<typename P(P v) {
+	using type = P::type;
+
+	std::cout << stamp::reflect::traits::name_v<type>;
+}); 
+// example stdout:
+// int
+// float
 ```
+
+## for_each_construct
+
+`stamp::reflect::for_each_construct` returns a tuple with members constructed from the return value of the _[function object](https://en.cppreference.com/w/cpp/named_req/FunctionObject.html)_.
+
+```cpp
+// function is called with parameter type: std::tuple_element
+auto my_tuple = stamo::reflect::for_each_construct<std::tuple<short,int>>([]<typename P>(P v) {
+	using type = P::type;
+
+	return 1 + sizeof(type);
+});
+
+// my_type = std::tuple<short, int>(1+sizeof(short), 1+sizeof(int));
+```
+
+# Member Function Traits
+

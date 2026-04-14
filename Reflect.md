@@ -40,7 +40,7 @@ struct reflect_traits<my_class> {
 };
 ```
 
-*Note* that you must add the `using type = my_type` to the reflections to make a valid reflection.
+**Note** that you must add the `using type = my_type` to the reflections to make a valid reflection.
 
 Next, add the class name to the reflect struct.
 ```cpp

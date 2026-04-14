@@ -5,6 +5,7 @@ The reflect library is a header-only library that provides noninvasive compile-t
 - [Usage Guide](#usage-guide)
 	- [Creating Reflections](#creating-reflections)
 	- [Using Reflections](#using-reflections)
+	- [Complete Reflection](#complete-reflection)
 	- [Trait Accessors](#trait-accessors)
 - [string_literal](#string_literal)
 	- [Concatenate string_literal](#concatenate-string_literal)
@@ -62,7 +63,9 @@ struct reflect_traits<my_class> {
 	};
 };
 ```
-Once your done, you can use any of the `stamp::reflect::traits` accessors on the new type.
+Once you're added your reflections, you can use any of the `stamp::reflect::traits` accessors on the new type.
+
+## Complete Reflection
 
 The full definition of a `reflect_trait` is:
 

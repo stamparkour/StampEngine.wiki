@@ -1,4 +1,3 @@
----
 **[[Home]]** | **[Repository](https://github.com/stamparkour/StampEngine)** | **[Report an Issue](https://github.com/stamparkour/StampEngine/issues)** | **[Contributing](https://github.com/stamparkour/StampEngine?tab=contributing-ov-file)**
 
 **Primary Contact:** [stamparkour@outlook.com](mailto:stamparkour@outlook.com)  

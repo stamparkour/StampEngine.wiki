@@ -1,6 +1,6 @@
 The header-only `stamp::reflect` library provides noninvasive compile-time reflections. These reflection can be accessed through several non-throwing compile time accessors.
 
-# Index
+# Table of Contents
 - [CMake](#cmake)
 - [Usage Guide](#usage-guide)
 	- [Creating Reflections](#creating-reflections)

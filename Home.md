@@ -2,7 +2,8 @@ The Stamp Library is a modular toolset that, when combined, work as a complete c
 
 ## Current Status
 
-The project is very in-development. The only usable
+The project is very in-development. The only demo ready code is `stamp::reflect`.
+
 # Documentation
 - [[Reflect]]
 - [[Serialize]]

@@ -1,10 +1,5 @@
 The header-only `stamp::reflect` library provides noninvasive compile-time reflections. These reflection can be accessed through several compile time accessors.
 
-**Todo**
-- add reflections for functions, constructors, and static types.
-- finish the view class.
-- add basic reflection attributes (range, min, max, etc.)
-
 # Table of Contents
 - [Why Use stamp::reflect?](#why-use-stampreflect?)
 	- [What about C++26 Reflections?](#what-about-c-26-reflections)

@@ -20,7 +20,7 @@ The header-only `stamp::reflect` library provides noninvasive compile-time refle
 - [Meta Tuple](#meta-tuple)
 	- [for_each](#for_each)
 	- [for_each_construct](#for_each_construct)
-- [Member Function Traits](#Member Function-traits)
+- [Member Function Traits](#member-function-traits)
 	- [Member Function Overload Tags](#member-function-overload-tags)
 # Why Use stamp::reflect
 

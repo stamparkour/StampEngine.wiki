@@ -1,12 +1,18 @@
 The header-only `stamp::reflect` library provides noninvasive compile-time reflections. These reflection can be accessed through several non-throwing compile time accessors.
 
+**Todo**
+- add reflections for functions, constructors, and static types.
+- finish the view class.
+- add basic reflection attributes (range, min, max, etc.)
+
 # Table of Contents
-- [What is Unique?](#what-is-unique?)
+- [Why Use stamp::reflect?](#why-use-stampreflect?)
+	- [What about C++26 Reflections?](#what-about-c-26-reflections)
 - [CMake](#cmake)
 - [Usage Guide](#usage-guide)
 	- [Creating Reflections](#creating-reflections)
+	- [Full Definition for Reflections](#full-definition-for-reflections)
 	- [Using Reflections](#using-reflections)
-	- [Complete Reflection](#complete-reflection)
 	- [Trait Accessors](#trait-accessors)
 - [string_literal](#string_literal)
 	- [Concatenate string_literal](#concatenate-string_literal)
@@ -14,8 +20,9 @@ The header-only `stamp::reflect` library provides noninvasive compile-time refle
 - [Meta Tuple](#meta-tuple)
 	- [for_each](#for_each)
 	- [for_each_construct](#for_each_construct)
-
-# What is Unique?
+- [Member Function Traits](#Member Function-traits)
+	- [Member Function Overload Tags](#member-function-overload-tags)
+# Why Use stamp::reflect
 
 There are many other C++20 reflection libraries out there, so why choose `stamp::reflect`? 
 
@@ -30,10 +37,11 @@ With every reflect library, there usually comes some form of serialization or sc
 - binary
 - json
 - toml
+See [[Serialize]] for documentation about serializing reflected objects.
 
 ### What about C++26 Reflections?
 
-I needed a library that does all of the above now, and I wanted to write code for a more general audience as apposed to the projects that use the most up-to-date compilers.
+I needed a library that does all of the above now, and I wanted this project to be for older versions of C++.
 
 I plan to add C++26 reflections when that time comes. But for now, I will stick with this implementation.
 # CMake
@@ -73,6 +81,7 @@ struct reflect_traits<my_class> {
 	static constexpr string_literal name = "my_class";
 };
 ```
+
 Finally, construct a tuple of members you want to reflect. 
 ```cpp
 template<>
@@ -86,9 +95,33 @@ struct reflect_traits<my_class> {
 	};
 };
 ```
+
 Once you're added your reflections, you can use any of the `stamp::reflect::traits` accessors on the new type.
 
-## Complete Reflection
+## Private Member Reflections
+
+To have private member reflections, you must add a friend statement to your class.
+```cpp
+template<typename T>
+friend class stamp::reflect::reflect_traits;
+```
+
+If you **cannot** access the source code for a class, then I would recommend using Marton's [Access Private](https://github.com/martong/access_private?tab=readme-ov-file) library. The member pointer retrieved from the Access Private library can be placed in the second parameter of the `reflect` function.
+
+If you need access to a protected member, then you could use a [Mixin](https://en.wikipedia.org/wiki/Mixin).
+```cpp
+template<typename T>
+class expose_protected : public T {
+	template<typename T>
+	friend class stamp::reflect::reflect_traits;
+};
+
+//...
+reflect("protected_prop"_rf, &expose_protected<my_class>::protected_prop)
+//...
+```
+
+## Full Definition for Reflections
 
 The full definition of a `reflect_trait` is:
 
@@ -99,7 +132,7 @@ struct reflect_traits<my_class<T>> {
 	static constexpr string_literal space = "my_namespace";
 	static constexpr string_literal name = concat_cstring_v<"my_class<", traits::name_v<T>,">">;
 	static constexpr string_literal basic_name = "my_class";
-	static constexpr string_literal full_name = concat_cstring_v<"my_namespace::my_class<", traits::full_name_v<T>,">">;
+	static constexpr string_literal full_name = concat_cstring_v<"my_namespace::my_class<",traits::full_name_v<T>,">">;
 	
 	static constexpr auto properties = std::tuple{
 		reflect("prop_1", my_class::prop_1),
@@ -247,3 +280,41 @@ auto my_tuple = stamo::reflect::for_each_construct<std::tuple<short,int>>([]<typ
 
 # Member Function Traits
 
+`member_function_traits` provide a list of compile-time traits for member functions similar to the standard [iterator traits](https://en.cppreference.com/w/cpp/iterator/iterator_traits.html) class. `member_function_traits` is undefined for user specified overloads.
+
+`member_function_traits` provide these traits:
+- `class_type` - base class of member function
+- `return_type` - return type of the member function
+- `ptr_type` - member pointer type: `return_type(class_type::*)(Arg...)`
+- `arg_type` - tuple of function arguments
+- `arg_ref_type` - tuple of function arguments as references
+- `is_const` - true if function is `const` in CV overload
+- `is_noexcept` - true if function is `noexcept`
+- `is_ref_qual_lvalue` - true if function is lvalue reference qualified overload
+- `is_ref_qual_rvalue` - true if function is rvalue reference qualified overload
+- `overload_tag_type` - one of the [overload tags](#member-function-overload-tags)
+
+```cpp
+template<typename T>
+struct member_function_traits {
+	using class_type = /* defined per overload */;
+	using return_type = /* defined per overload */;
+	using ptr_type = /* defined per overload */;
+	using arg_type = /* defined per overload */;
+	using arg_ref_type = /* defined per overload */;
+	static constexpr bool is_const = /* defined per overload */;
+	static constexpr bool is_noexcept = /* defined per overload */;
+	static constexpr bool is_ref_qual_lvalue = /* defined per overload */;
+	static constexpr bool is_ref_qual_rvalue = /* defined per overload */;
+	using overload_tag_type = /* defined per overload */;
+};
+```
+## Member Function Overload Tags
+
+Overload tags are useful for [tag dispatching](https://iamsorush.com/posts/cpp-tag-dispatch/). All tags are in the `stamp::reflect::tag` namespace. Complete list of tags:
+- `none_overload_tag_t`  - basic overload with no keywords
+- `const_overload_tag_t` - member function is const
+- `lvalue_overload_tag_t` - member function is an lvalue reference overload
+- `lvalue_overload_tag_t` - member function is an lvalue reference overload and const
+- `rvalue_overload_tag_t` - member function is an rvalue reference overload
+- `rvalue_overload_tag_t` - member function is an rvalue reference overload and const

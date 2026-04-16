@@ -1,4 +1,4 @@
-The header-only `stamp::reflect` library provides noninvasive compile-time reflections. These reflection can be accessed through several non-throwing compile time accessors.
+The header-only `stamp::reflect` library provides noninvasive compile-time reflections. These reflection can be accessed through several compile time accessors.
 
 **Todo**
 - add reflections for functions, constructors, and static types.

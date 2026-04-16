@@ -1,6 +1,7 @@
 The header-only `stamp::reflect` library provides noninvasive compile-time reflections. These reflection can be accessed through several non-throwing compile time accessors.
 
 # Table of Contents
+- [What is Unique?](#what-is-unique?)
 - [CMake](#cmake)
 - [Usage Guide](#usage-guide)
 	- [Creating Reflections](#creating-reflections)
@@ -14,6 +15,27 @@ The header-only `stamp::reflect` library provides noninvasive compile-time refle
 	- [for_each](#for_each)
 	- [for_each_construct](#for_each_construct)
 
+# What is Unique?
+
+There are many other C++20 reflection libraries out there, so why choose `stamp::reflect`? 
+
+`stamp::reflect` provides compile-time reflection information through noninvasive class external class definitions and allows for custom compile time attributes for each member and type.
+These compile-time reflection can then be accessed at runtime or other compile-time code (such as template parameters).
+
+With every reflect library, there usually comes some form of serialization or scripting binding. With `stamp::reflect`, I am planning to unify several of these libraries under one uniform reflection library. Some libraries that will work with `stamp::reflect` are:
+- Sol2/Lua
+- PyBind11
+
+`stamp::reflect` will also provide serialization (native or through other libraries) for several formats, such as:
+- binary
+- json
+- toml
+
+### What about C++26 Reflections?
+
+I needed a library that does all of the above now, and I wanted to write code for a more general audience as apposed to the projects that use the most up-to-date compilers.
+
+I plan to add C++26 reflections when that time comes. But for now, I will stick with this implementation.
 # CMake
 
 To use the reflect library, add the following to your `CMakeLists.txt`:

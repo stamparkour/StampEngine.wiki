@@ -61,7 +61,7 @@ To implement reflections for any class, create a template specialization of the 
 Make sure you are in the `stamp::reflect` namespace when creating the specialization.
 ```cpp
 template<>
-struct reflect_traits<my_class> {
+struct stamp::reflect::reflect_traits<my_class> {
 	using type = my_class;
 };
 ```
@@ -71,7 +71,7 @@ struct reflect_traits<my_class> {
 Next, add the class name to the reflect struct.
 ```cpp
 template<>
-struct reflect_traits<my_class> {
+struct stamp::reflect::reflect_traits<my_class> {
 	using type = my_class;
 	static constexpr string_literal name = "my_class";
 };
@@ -80,7 +80,7 @@ struct reflect_traits<my_class> {
 Finally, construct a tuple of members you want to reflect. 
 ```cpp
 template<>
-struct reflect_traits<my_class> {
+struct stamp::reflect::reflect_traits<my_class> {
 	using type = my_class;
 	static constexpr string_literal name = "my_class";
 	static constexpr auto properties = std::tuple{
@@ -122,7 +122,7 @@ The full definition of a `reflect_trait` is:
 
 ```cpp
 template<typename T>
-struct reflect_traits<my_class<T>> {
+struct stamp::reflect::reflect_traits<my_class<T>> {
 	using type = my_class;
 	static constexpr string_literal space = "my_namespace";
 	static constexpr string_literal name = concat_cstring_v<"my_class<", traits::name_v<T>,">">;
@@ -130,8 +130,8 @@ struct reflect_traits<my_class<T>> {
 	static constexpr string_literal full_name = concat_cstring_v<"my_namespace::my_class<",traits::full_name_v<T>,">">;
 	
 	static constexpr auto properties = std::tuple{
-		reflect("prop_1", my_class::prop_1),
-		reflect("prop_2", my_class::prop_2)
+		reflect("prop_1", &my_class::prop_1),
+		reflect("prop_2", &my_class::prop_2)
 		// etc.
 	};
 };
@@ -168,7 +168,6 @@ This function will iterate over each reflected property and call the function yo
 
 ```cpp
 my_type obj;
-
 stamp::reflect::for_each_reflect_member_properties<my_type>([&]<typename T>(const T& property) {
 	using ptr_type = typename T::ptr_type;
 	using value_type = typename T::value_type;
@@ -247,7 +246,7 @@ stamp::reflect::for_each(my_tuple,[](auto& v) {
 // a
 // 12.92
 
-// function is called with parameter type: std::tuple_element
+// lambda is called with parameter type, std::tuple_element
 stamp::reflect::for_each<std::tuple<int, float>>(my_tuple,[]<typename P(P v) {
 	using type = P::type;
 
@@ -260,7 +259,7 @@ stamp::reflect::for_each<std::tuple<int, float>>(my_tuple,[]<typename P(P v) {
 
 ## for_each_construct
 
-`stamp::reflect::for_each_construct` returns a tuple with members constructed from the return value of the _[function object](https://en.cppreference.com/w/cpp/named_req/FunctionObject.html)_.
+`stamp::reflect::for_each_construct` returns a tuple with members constructed from the return value from the _[function object](https://en.cppreference.com/w/cpp/named_req/FunctionObject.html)_.
 
 ```cpp
 // function is called with parameter type: std::tuple_element
@@ -306,7 +305,9 @@ struct member_function_traits {
 ```
 ## Member Function Overload Tags
 
-Overload tags are useful for [tag dispatching](https://iamsorush.com/posts/cpp-tag-dispatch/). All tags are in the `stamp::reflect::tag` namespace. Complete list of tags:
+Overload tags are useful for [tag dispatching](https://iamsorush.com/posts/cpp-tag-dispatch/). All tags are in the `stamp::reflect::tag` namespace.
+
+A complete list of tags:
 - `none_overload_tag_t`  - basic overload with no keywords
 - `const_overload_tag_t` - member function is const
 - `lvalue_overload_tag_t` - member function is an lvalue reference overload

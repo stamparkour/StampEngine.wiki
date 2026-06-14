@@ -167,11 +167,13 @@ To iterate through all members, use the `stamp::reflect::for_each_reflect_member
 This function will iterate over each reflected property and call the function you provide.
 
 ```cpp
+// reflected properties for: 
 my_type obj;
+
 stamp::reflect::for_each_reflect_member_properties<my_type>([&]<typename T>(const T& property) {
 	using ptr_type = typename T::ptr_type;
 	using value_type = typename T::value_type;
-	using class_type = typename T::class_type;
+	using class_type = typename T::class_type; // same as 'my_type'
 
 	std::cout << "Property Name: " << property.name() << std::endl;
 

@@ -6,7 +6,7 @@ The header-only `stamp::reflect` library provides noninvasive compile-time refle
 - [CMake](#cmake)
 - [Usage Guide](#usage-guide)
 	- [Creating Reflections](#creating-reflections)
-	- [Full Definition for Reflections](#full-definition-for-reflections)
+	- [Structure of reflect_traits](#structure-of-reflect_traits)
 	- [Using Reflections](#using-reflections)
 	- [Trait Accessors](#trait-accessors)
 - [string_literal](#string_literal)
@@ -116,7 +116,7 @@ reflect("protected_prop"_rf, &expose_protected<my_class>::protected_prop)
 //...
 ```
 
-## Full Definition for Reflections
+## Structure of reflect_traits
 
 The full definition of a `reflect_trait` is:
 

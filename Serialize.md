@@ -1,6 +1,6 @@
-The Serialize library provides functions for serializing and deserializing data using `std::iostream`.
+The Serialize library provides functions for serializing data using `std::iostream`.
 
-This library requires `stamp::reflect` (see [[Reflect]]).
+This library requires `stamp::reflect`.
 
 **Note** this page is still being updated as the project evolves. Not everything is implemented, nor is everything documented.
 

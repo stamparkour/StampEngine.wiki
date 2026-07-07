@@ -1,22 +1,22 @@
 The header-only `stamp::reflect` library provides noninvasive compile-time reflections. These reflection can be accessed through several compile time accessors.
 
 # Table of Contents
-- [Why Use stamp::reflect?](#why-use-stampreflect?)
-	- [What about C++26 Reflections?](#what-about-c-26-reflections)
-- [CMake](#cmake)
-- [Usage Guide](#usage-guide)
-	- [Creating Reflections](#creating-reflections)
-	- [Structure of reflect_traits](#structure-of-reflect_traits)
-	- [Using Reflections](#using-reflections)
-	- [Trait Accessors](#trait-accessors)
-- [string_literal](#string_literal)
-	- [Concatenate string_literal](#concatenate-string_literal)
-	- [Comma Separated Concatenate string_literal](#comma-separated-concatenate-string_literal)
-- [Meta Tuple](#meta-tuple)
-	- [for_each](#for_each)
-	- [for_each_construct](#for_each_construct)
-- [Member Function Traits](#member-function-traits)
-	- [Member Function Overload Tags](#member-function-overload-tags)
+- [[#why-use-stampreflect?|Why Use stamp::reflect?]]
+	- [[#what-about-c-26-reflections|What about C++26 Reflections?]]
+- [[#cmake|CMake]]
+- [[#usage-guide|Usage Guide]]
+	- [[#creating-reflections|Creating Reflections]]
+	- [[#structure-of-reflect_traits|Structure of reflect_traits]]
+	- [[#using-reflections|Using Reflections]]
+	- [[#trait-accessors|Trait Accessors]]
+- [[#string_literal|string_literal]]
+	- [[#concatenate-string_literal|Concatenate string_literal]]
+	- [[#comma-separated-concatenate-string_literal|Comma Separated Concatenate string_literal]]
+- [[#meta-tuple|Meta Tuple]]
+	- [[#for_each|for_each]]
+	- [[#for_each_construct|for_each_construct]]
+- [[#member-function-traits|Member Function Traits]]
+	- [[#member-function-overload-tags|Member Function Overload Tags]]
 # Why Use stamp::reflect
 
 There are many other C++20 reflection libraries out there, so why choose `stamp::reflect`? 
@@ -118,12 +118,12 @@ reflect("protected_prop"_rf, &expose_protected<my_class>::protected_prop)
 
 ## Structure of reflect_traits
 
-The full definition of a `reflect_trait` is:
+The full user definition of a `reflect_trait` is:
 
 ```cpp
 template<typename T>
 struct stamp::reflect::reflect_traits<my_class<T>> {
-	using type = my_class;
+	using type = my_class<T>;
 	static constexpr string_literal space = "my_namespace";
 	static constexpr string_literal name = concat_cstring_v<"my_class<", traits::name_v<T>,">">;
 	static constexpr string_literal basic_name = "my_class";
@@ -149,6 +149,8 @@ This accessor will return a constexpr tuple of the reflected properties.
 Each reflected property will contain the following members:
 
 ```cpp
+// reflected property members:
+
 using ptr_type = /* member_ptr type */;
 using value_type = /* value type of pointer */;
 using class_type = /* base class type of pointer */;
@@ -160,8 +162,6 @@ const ptr_type& member_ptr() const noexcept;
 // returns the attributes as a std::tuple<attrib...>
 const attrib_type& attributes() const noexcept;
 ```
-
-**Note**, that trait accessors return an empty tuple or string when the type does not have reflection. 
 
 To iterate through all members, use the `stamp::reflect::for_each_reflect_member_properties` function.
 This function will iterate over each reflected property and call the function you provide.
@@ -185,6 +185,8 @@ stamp::reflect::for_each_reflect_member_properties<my_type>([&]<typename T>(cons
 
 The `stamp::reflect::traits` namespace contains a set of static helper variables.
 The accessors compile when no reflection are provided and are defaulted to empty strings for `string_literal` members, and empty `std::tuple` for member values.
+
+**Note**, that trait accessors return an empty tuple or string when the type does not have reflection. 
 
 Complete list of all `stamp::reflect::traits`:
 - `space_v<T>`
@@ -228,18 +230,19 @@ static_assert(concat_cstring_v<"Hello", " ", "World!"> == "Hello World!");
 The helper value `comma_list_string_literals_v<str...>` concatinates all strings with commas between each string.
 
 ```cpp
-static_assert(concat_cstring_v<"A", "B", "C"> == "A,B,C");
+static_assert(comma_list_string_literals_v<"A", "B", "C"> == "A,B,C");
 ```
 
 # Meta Tuple
 
-the `stamp\reflect\meta_tuple.h` header contains server helper functions to iterate over and access members of tuples.
+the `stamp/reflect/meta_tuple.h` header contains server helper functions to iterate over and access members of tuples. this header is included in `stamp/reflect/reflect.h`.
 
 ## for_each
 
 `stamp::reflect::for_each` function runs a _[function object](https://en.cppreference.com/w/cpp/named_req/FunctionObject.html)_ on each element of a tuple.
 
 ```cpp
+#include <stamp/reflect/meta_tuple.h>
 std::tuple<char,float> my_tuple = {'a',12.92};
 stamp::reflect::for_each(my_tuple,[](auto& v) {
 	std::cout << v << std::endl;
@@ -249,9 +252,8 @@ stamp::reflect::for_each(my_tuple,[](auto& v) {
 // 12.92
 
 // lambda is called with parameter type, std::tuple_element
-stamp::reflect::for_each<std::tuple<int, float>>(my_tuple,[]<typename P(P v) {
+stamp::reflect::for_each<std::tuple<int, float>>(my_tuple,[]<typename P>(P v) {
 	using type = P::type;
-
 	std::cout << stamp::reflect::traits::name_v<type>;
 }); 
 // example stdout:
@@ -288,7 +290,7 @@ auto my_tuple = stamo::reflect::for_each_construct<std::tuple<short,int>>([]<typ
 - `is_noexcept` - true if function is `noexcept`
 - `is_ref_qual_lvalue` - true if function is lvalue reference qualified overload
 - `is_ref_qual_rvalue` - true if function is rvalue reference qualified overload
-- `overload_tag_type` - one of the [overload tags](#member-function-overload-tags)
+- `overload_tag_type` - one of the [[#member-function-overload-tags|overload tags]]
 
 ```cpp
 template<typename T>

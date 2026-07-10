@@ -1,22 +1,22 @@
 The header-only `stamp::reflect` library provides noninvasive compile-time reflections. These reflection can be accessed through several compile time accessors.
 
 # Table of Contents
-- [[#why-use-stampreflect?|Why Use stamp::reflect?]]
-	- [[#what-about-c-26-reflections|What about C++26 Reflections?]]
-- [[#cmake|CMake]]
-- [[#usage-guide|Usage Guide]]
-	- [[#creating-reflections|Creating Reflections]]
-	- [[#structure-of-reflect_traits|Structure of reflect_traits]]
-	- [[#using-reflections|Using Reflections]]
-	- [[#trait-accessors|Trait Accessors]]
-- [[#string_literal|string_literal]]
-	- [[#concatenate-string_literal|Concatenate string_literal]]
-	- [[#comma-separated-concatenate-string_literal|Comma Separated Concatenate string_literal]]
-- [[#meta-tuple|Meta Tuple]]
-	- [[#for_each|for_each]]
-	- [[#for_each_construct|for_each_construct]]
-- [[#member-function-traits|Member Function Traits]]
-	- [[#member-function-overload-tags|Member Function Overload Tags]]
+- [Why Use stamp::reflect?](#why-use-stampreflect?)
+	- [What about C++26 Reflections?](#what-about-c-26-reflections)
+- [CMake](#cmake)
+- [Usage Guide](#usage-guide)
+	- [Creating Reflections](#creating-reflections)
+	- [Structure of reflect_traits](#structure-of-reflect_traits)
+	- [Using Reflections](#using-reflections)
+	- [Trait Accessors](#trait-accessors)
+- [string_literal](#string_literal)
+	- [Concatenate string_literal](#concatenate-string_literal)
+	- [Comma Separated Concatenate string_literal](#comma-separated-concatenate-string_literal)
+- [Meta Tuple](#meta-tuple)
+	- [for_each](#for_each)
+	- [for_each_construct](#for_each_construct)
+- [Member Function Traits](#member-function-traits)
+	- [Member Function Overload Tags](#member-function-overload-tags)
 # Why Use stamp::reflect
 
 There are many other C++20 reflection libraries out there, so why choose `stamp::reflect`? 
